@@ -1,14 +1,14 @@
-### all books
-GET http://localhost:3000/books
+### all movies
+GET http://localhost:3000/movies
 
-### count
-GET http://localhost:3000/books/count
+### filtered
+GET http://localhost:3000/movies?genre=scifi
 
-### one book
-GET http://localhost:3000/books/2
+### one movie
+GET http://localhost:3000/movies/2
 
-### no such book, should be 404
-GET http://localhost:3000/books/99
+### no such movie, should be 404
+GET http://localhost:3000/movies/99
 
 ### not a number, should be 400
-GET http://localhost:3000/books/hello
+GET http://localhost:3000/movies/hello
