@@ -1,14 +1,14 @@
-### all movies
-GET http://localhost:3000/movies
+### upper
+GET http://localhost:3000/texts/upper/hello
 
-### filtered
-GET http://localhost:3000/movies?genre=scifi
+### length
+GET http://localhost:3000/texts/length/hello
 
-### one movie
-GET http://localhost:3000/movies/2
+### palindrome, true
+GET http://localhost:3000/texts/palindrome/level
 
-### no such movie, should be 404
-GET http://localhost:3000/movies/99
+### palindrome, false
+GET http://localhost:3000/texts/palindrome/hello
 
-### not a number, should be 400
-GET http://localhost:3000/movies/hello
+### has a digit, should be 400
+GET http://localhost:3000/texts/upper/hello123
