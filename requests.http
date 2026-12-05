@@ -1,14 +1,8 @@
-### upper
-GET http://localhost:3000/texts/upper/hello
+### found
+GET http://localhost:3000/books/2
 
-### length
-GET http://localhost:3000/texts/length/hello
+### no such book, should be 404
+GET http://localhost:3000/books/99
 
-### palindrome, true
-GET http://localhost:3000/texts/palindrome/level
-
-### palindrome, false
-GET http://localhost:3000/texts/palindrome/hello
-
-### has a digit, should be 400
-GET http://localhost:3000/texts/upper/hello123
+### not a number, should be 400
+GET http://localhost:3000/books/hello
