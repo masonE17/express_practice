@@ -1,5 +1,5 @@
 import express from "express";
-import { BadrequestError, NotFoundError } from "../errors.js";
+import { BadRequestError, NotFoundError } from "../errors.js";
 
 const books = [
   { id: 1, title: "Dune" },
@@ -9,10 +9,10 @@ const books = [
 
 const router = express.Router();
 
-router.get("/:id", (req, res) => {
+router.get("/:id", (req, res, next) => {
     const bookId = parseInt(req.params.id);
     if (isNaN(bookId)) {
-        throw new BadrequestError("Invalid book ID");
+        throw new BadRequestError("Invalid book ID");
     }
     const book = books.find((b) => b.id === bookId);
     if (!book) {
