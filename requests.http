@@ -1,8 +1,14 @@
-### found
-GET http://localhost:3000/books/2
+### no token, should be 401
+GET http://localhost:3000/users/2
 
-### no such book, should be 404
-GET http://localhost:3000/books/99
+### token, found
+GET http://localhost:3000/users/2
+Authorization: Bearer abc123
 
-### not a number, should be 400
-GET http://localhost:3000/books/hello
+### token, no such user, should be 404
+GET http://localhost:3000/users/99
+Authorization: Bearer abc123
+
+### token, not a number, should be 400
+GET http://localhost:3000/users/hello
+Authorization: Bearer abc123
