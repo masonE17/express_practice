@@ -1,14 +1,26 @@
-### no token, should be 401
-GET http://localhost:3000/users/2
+### create
+POST http://localhost:3000/notes
+Content-Type: application/json
 
-### token, found
-GET http://localhost:3000/users/2
-Authorization: Bearer abc123
+{ "text": "Buy milk" }
 
-### token, no such user, should be 404
-GET http://localhost:3000/users/99
-Authorization: Bearer abc123
+### create another
+POST http://localhost:3000/notes
+Content-Type: application/json
 
-### token, not a number, should be 400
-GET http://localhost:3000/users/hello
-Authorization: Bearer abc123
+{ "text": "Call mom" }
+
+### list, should show both
+GET http://localhost:3000/notes
+
+### no text, should be 400
+POST http://localhost:3000/notes
+Content-Type: application/json
+
+{}
+
+### empty text, should be 400
+POST http://localhost:3000/notes
+Content-Type: application/json
+
+{ "text": "" }
