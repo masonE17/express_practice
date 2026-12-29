@@ -1,13 +1,26 @@
 import express from "express";
 import logger from "./middleware/logger.js";
-import usersRouter from "./routes/users.js";
+import { BadRequestError } from "./errors.js";
 
 const app = express();
 const PORT = 3000;
+const notes = [];
 
 app.use(express.json());
 app.use(logger);
-app.use("/users", usersRouter);
+
+app.get("/notes", (req, res) => {
+    res.json(notes);
+});
+
+app.post("/notes", (req, res) => {
+    if (!req.body || !req.body.text) {
+        throw new BadRequestError("Missing 'text' field in request body");
+    }
+    const text = req.body.text;
+    notes.push(text);
+    res.status(201).json({ message: "Note added successfully" });
+});
 
 app.use((err, req, res, next) => {
     const statusCode = err.statusCode || 500;
