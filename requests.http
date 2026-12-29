@@ -1,26 +1,62 @@
-### create
-POST http://localhost:3000/notes
+### create, priority defaults to medium
+POST http://localhost:3000/tasks
 Content-Type: application/json
 
-{ "text": "Buy milk" }
+{ "title": "Buy milk" }
+
+### create with a priority
+POST http://localhost:3000/tasks
+Content-Type: application/json
+
+{ "title": "Finish report", "priority": "high" }
 
 ### create another
-POST http://localhost:3000/notes
+POST http://localhost:3000/tasks
 Content-Type: application/json
 
-{ "text": "Call mom" }
+{ "title": "Walk dog", "priority": "low" }
 
-### list, should show both
-GET http://localhost:3000/notes
-
-### no text, should be 400
-POST http://localhost:3000/notes
+### duplicate with different capitalization, should be 409
+POST http://localhost:3000/tasks
 Content-Type: application/json
 
-{}
+{ "title": "buy MILK" }
 
-### empty text, should be 400
-POST http://localhost:3000/notes
+### bad priority, should be 400
+POST http://localhost:3000/tasks
 Content-Type: application/json
 
-{ "text": "" }
+{ "title": "Read book", "priority": "urgent" }
+
+### title is a number, should be 400
+POST http://localhost:3000/tasks
+Content-Type: application/json
+
+{ "title": 123 }
+
+### title is only spaces, should be 400
+POST http://localhost:3000/tasks
+Content-Type: application/json
+
+{ "title": "   " }
+
+### no body at all, should be 400
+POST http://localhost:3000/tasks
+
+### list everything
+GET http://localhost:3000/tasks
+
+### filter by priority
+GET http://localhost:3000/tasks?priority=high
+
+### filter by priority, should return only "Walk dog"
+GET http://localhost:3000/tasks?priority=low
+
+### one task
+GET http://localhost:3000/tasks/1
+
+### no such task, should be 404
+GET http://localhost:3000/tasks/99
+
+### not a number, should be 400
+GET http://localhost:3000/tasks/hello
