@@ -1,56 +1,23 @@
-### change only the title, author stays the same
-PATCH http://localhost:3000/books/1
-Content-Type: application/json
+### list all three
+GET http://localhost:3000/books
 
-{ "title": "Dune Messiah" }
+### delete book 2, should be 204
+DELETE http://localhost:3000/books/2
 
-### change only the author, title stays the same
-PATCH http://localhost:3000/books/1
-Content-Type: application/json
+### the list should now have books 1 and 3
+GET http://localhost:3000/books
 
-{ "author": "F. Herbert" }
-
-### change both
-PATCH http://localhost:3000/books/2
-Content-Type: application/json
-
-{ "title": "Persuasion", "author": "Jane Austen" }
-
-### empty title, should be 400
-PATCH http://localhost:3000/books/1
-Content-Type: application/json
-
-{ "title": "" }
-
-### title is a number, should be 400
-PATCH http://localhost:3000/books/1
-Content-Type: application/json
-
-{ "title": 123 }
-
-### nothing to update, should be 400
-PATCH http://localhost:3000/books/1
-Content-Type: application/json
-
-{}
-
-### no body at all, should be 400
-PATCH http://localhost:3000/books/1
+### delete it again, should be 404
+DELETE http://localhost:3000/books/2
 
 ### no such book, should be 404
-PATCH http://localhost:3000/books/99
-Content-Type: application/json
-
-{ "title": "Hamlet" }
+DELETE http://localhost:3000/books/99
 
 ### not a number, should be 400
-PATCH http://localhost:3000/books/hello
-Content-Type: application/json
+DELETE http://localhost:3000/books/hello
 
-{ "title": "Hamlet" }
+### delete the last one in the list, should be 204
+DELETE http://localhost:3000/books/3
 
-### the client tries to change the id, it should be ignored
-PATCH http://localhost:3000/books/1
-Content-Type: application/json
-
-{ "id": 50, "title": "Dune" }
+### book 1 should still be there
+GET http://localhost:3000/books
