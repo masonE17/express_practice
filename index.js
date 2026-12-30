@@ -12,23 +12,33 @@ const books = [
 app.use(express.json());
 app.use(logger);
 
-app.put("/books/:id", (req, res) => {
+app.patch("/books/:id", (req, res) => {
     const id = parseInt(req.params.id);
     if (isNaN(id)) {
-        throw new BadRequestError("Invalid book ID, cannot search for book in database.");
+        throw new BadRequestError("Invalid book ID to search for in database.");
     }
-    const findBook = books.find((book) => book.id === id);
-    if (!findBook) {
-        throw new NotFoundError("Book not found in database.");
+    const book = books.find((b) => b.id === id);
+    if (!book) {
+        throw new NotFoundError("Book not found within database.");
     }
-    if (!req.body || !req.body.title || !req.body.author) {
-        throw new BadRequestError("Missing required fields! title and author are required.");
+    if (!req.body || (req.body.title === undefined && req.body.author === undefined)) {
+        throw new BadRequestError("At least one field (title or author) must be provided for update");
     }
     const title = req.body.title;
     const author = req.body.author;
-    findBook.title = title;
-    findBook.author = author;
-    res.json(findBook);
+    if (title !== undefined) {
+        if (typeof title !== "string" || title.trim() === "") {
+            throw new BadRequestError("Title must be a non-empty string.");
+        }
+        book.title = title;
+    }
+    if (author !== undefined) {
+        if (typeof author !== "string" || author.trim() === "") {
+            throw new BadRequestError("Author must be a non-empty string.");
+        }
+        book.author = author;
+    }
+    res.json(book);
 });
 
 app.get("/books", (req, res) => {

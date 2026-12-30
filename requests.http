@@ -1,35 +1,56 @@
-### replace book 1, should be 200
-PUT http://localhost:3000/books/1
-Content-Type: application/json
-
-{ "title": "Dune Messiah", "author": "Frank Herbert" }
-
-### check the book changed, id should still be 1
-GET http://localhost:3000/books
-
-### no such book, should be 404
-PUT http://localhost:3000/books/99
-Content-Type: application/json
-
-{ "title": "Hamlet", "author": "William Shakespeare" }
-
-### not a number, should be 400
-PUT http://localhost:3000/books/hello
-Content-Type: application/json
-
-{ "title": "Hamlet", "author": "William Shakespeare" }
-
-### missing author, should be 400
-PUT http://localhost:3000/books/1
+### change only the title, author stays the same
+PATCH http://localhost:3000/books/1
 Content-Type: application/json
 
 { "title": "Dune Messiah" }
 
-### no body at all, should be 400
-PUT http://localhost:3000/books/1
-
-### the client tries to change the id, it should be ignored
-PUT http://localhost:3000/books/1
+### change only the author, title stays the same
+PATCH http://localhost:3000/books/1
 Content-Type: application/json
 
-{ "id": 50, "title": "Dune", "author": "Frank Herbert" }
+{ "author": "F. Herbert" }
+
+### change both
+PATCH http://localhost:3000/books/2
+Content-Type: application/json
+
+{ "title": "Persuasion", "author": "Jane Austen" }
+
+### empty title, should be 400
+PATCH http://localhost:3000/books/1
+Content-Type: application/json
+
+{ "title": "" }
+
+### title is a number, should be 400
+PATCH http://localhost:3000/books/1
+Content-Type: application/json
+
+{ "title": 123 }
+
+### nothing to update, should be 400
+PATCH http://localhost:3000/books/1
+Content-Type: application/json
+
+{}
+
+### no body at all, should be 400
+PATCH http://localhost:3000/books/1
+
+### no such book, should be 404
+PATCH http://localhost:3000/books/99
+Content-Type: application/json
+
+{ "title": "Hamlet" }
+
+### not a number, should be 400
+PATCH http://localhost:3000/books/hello
+Content-Type: application/json
+
+{ "title": "Hamlet" }
+
+### the client tries to change the id, it should be ignored
+PATCH http://localhost:3000/books/1
+Content-Type: application/json
+
+{ "id": 50, "title": "Dune" }
