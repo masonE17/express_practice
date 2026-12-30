@@ -5,9 +5,9 @@ export class BadRequestError extends Error {
     }
 }
 
-export class ConflictError extends Error {
+export class NotFoundError extends Error {
     constructor(message) {
         super(message);
-        this.statusCode = 409;
+        this.statusCode = 404;
     }
 }

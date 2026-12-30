@@ -1,5 +1,5 @@
 function logger(req, res, next) {
-    console.log(`${req.method}, ${req.url}`);
+    console.log(`Request Method: ${req.method}, URL: ${req.url}`);
     next();
 }
 

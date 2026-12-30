@@ -1,71 +1,42 @@
 import express from "express";
 import logger from "./middleware/logger.js";
-import { BadRequestError, ConflictError } from "./errors.js";
+import { BadRequestError, NotFoundError } from "./errors.js";
 
 const app = express();
 const PORT = 3000;
-const tasks = [];
-let id = 1;
+const books = [
+  { id: 1, title: "Dune", author: "Frank Herbert" },
+  { id: 2, title: "Emma", author: "Jane Austen" },
+];
 
 app.use(express.json());
 app.use(logger);
 
-app.get("/tasks", (req, res) => {
-    const priority = req.query.priority;
-    let filteredTasks = tasks;
-    if (priority) {
-        filteredTasks = filteredTasks.filter(task => task.priority === priority);
+app.put("/books/:id", (req, res) => {
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) {
+        throw new BadRequestError("Invalid book ID, cannot search for book in database.");
     }
-    res.json(filteredTasks);
-});
-
-app.get("/tasks/:id", (req, res) => {
-    const taskID = parseInt(req.params.id);
-    if (isNaN(taskID)) {
-        throw new BadRequestError("Task ID must be a number");
+    const findBook = books.find((book) => book.id === id);
+    if (!findBook) {
+        throw new NotFoundError("Book not found in database.");
     }
-    const task = tasks.find(task => task.id === taskID);
-    if (!task) {
-        throw new BadRequestError("Task not found");
-    }
-    res.json(task);
-});
-
-app.post("/tasks", (req, res) => {
-    if (!req.body || !req.body.title) {
-        throw new BadRequestError("Title is required");
+    if (!req.body || !req.body.title || !req.body.author) {
+        throw new BadRequestError("Missing required fields! title and author are required.");
     }
     const title = req.body.title;
-    if (typeof title !== "string" || title.trim() === "") {
-        throw new BadRequestError("Title must be a non-empty string");
-    }
-    if (title.trim().length > 50) {
-        throw new BadRequestError("Title must not exceed 50 characters");
-    }
-    let priority = req.body.priority;
-    if (!priority) {
-        priority = "medium";
-    }
-    if (priority !== "low" && priority !== "medium" && priority !== "high") {
-        throw new BadRequestError("Priority must be 'low', 'medium', or 'high'");
-    }
-    for (const existingTask of tasks) {
-        if (existingTask.title.toLowerCase() === title.trim().toLowerCase()) {
-            throw new ConflictError("Task with this title already exists");
-        }
-    }
-    const task = {
-        id: id++,
-        title: title.trim(),
-        priority: priority,
-    };
-    tasks.push(task);
-    res.status(201).json(task);
+    const author = req.body.author;
+    findBook.title = title;
+    findBook.author = author;
+    res.json(findBook);
+});
+
+app.get("/books", (req, res) => {
+    res.json(books);
 });
 
 app.use((err, req, res, next) => {
-    const statusCode = err.statusCode || 500;
-    res.status(statusCode).json({ error: err.message });
+    res.status(err.statusCode || 500).json({ error: err.message });
 });
 
 app.listen(PORT, () => {
